@@ -1,23 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// "/" has no content of its own: the app opens on the login screen, which forwards
+// signed-in visitors to the catalog.
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "LensaStudio — Sistem Booking & Manajemen Studio Foto" },
+      { name: "description", content: "Masuk ke LensaStudio untuk booking sesi foto, melihat invoice, dan membuka galeri digital Anda." },
+      { property: "og:title", content: "LensaStudio — Sistem Booking & Manajemen Studio Foto" },
+      { property: "og:description", content: "Booking studio foto di Makassar dengan jadwal real-time dan tarif dinamis otomatis." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  beforeLoad: () => {
+    throw redirect({ to: "/login" });
+  },
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
